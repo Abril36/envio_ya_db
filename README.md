@@ -59,11 +59,11 @@ El diseño contempla dos colecciones principales: clientes y envios.
 }
 ```
 3. Fundamentación de la Lógica No Relacional
-* Documentos Anidados (Embedded Documents):
+   Documentos Anidados (Embedded Documents):
 
 - historial_estados: Se optó por anidar el array de eventos de seguimiento directamente en el envío debido al patrón de acceso de la aplicación: el mayor porcentaje de consultas busca obtener la trazabilidad completa del paquete. Anidarlo elimina operaciones de unión (JOINs) y permite recuperar la información relevante en una única lectura (I/O).
 
 - destinatario y paquete: Al ser datos específicos e inmutables del paquete en el momento de su despacho, no requieren ser compartidos entre múltiples documentos.
 
-* Referencias (Referencing):
+    Referencias (Referencing):
 - cliente_id: Se mantiene como una referencia hacia la colección clientes. Un cliente realiza múltiples envíos a lo largo del tiempo y sus datos de contacto pueden cambiar de forma independiente a sus paquetes antiguos; mantener la referencia evita duplicaciones desmedidas e inconsistencias en la base de datos.
